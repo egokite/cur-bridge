@@ -151,4 +151,4 @@ https://raw.githubusercontent.com/awslabs/aws-well-architected-labs/main/static/
 단계가 끝나면 체크하고 커밋한다. GitHub에 올리는 것은 내가 요청할 때만 한다.
 
 ## 이번에 하지 않는 것
-대시보드, MCP·AI 질의, FOCUS 통합. README에 다음 계획으로만 적는다.
+대시보드, MCP·AI 질의(별도 프로젝트에서 다룸), FOCUS 통합. FOCUS는 README에 다음 계획으로만 적는다.
