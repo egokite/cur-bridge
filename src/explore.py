@@ -2,11 +2,11 @@
 
 실행: .venv\\Scripts\\python.exe src\\explore.py
 """
-from pathlib import Path
-
 import duckdb
 
-RAW = Path(__file__).resolve().parent.parent / "data" / "raw"
+from common import AMORTIZED, ROOT
+
+RAW = ROOT / "data" / "raw"
 FILES = {
     "2018-10": RAW / "Oct2018-WorkshopCUR-00001.snappy.parquet",
     "2018-11": RAW / "Nov2018-WorkshopCUR-00001.snappy.parquet",
@@ -19,16 +19,6 @@ EXPECTED = {
     "2018-11": (124340, 126, 3505.3270, 3632.5598, 127.2329),
     "2018-12": (91264, 120, 408.3760, 539.8500, 131.4740),
 }
-
-# 상각 기준: 약정(RI) 비용을 실제로 쓴 행에 나눠 붙인 금액
-AMORTIZED = """
-    CASE line_item_line_item_type
-        WHEN 'DiscountedUsage' THEN reservation_effective_cost
-        WHEN 'RIFee' THEN reservation_unused_amortized_upfront_fee_for_billing_period
-                        + reservation_unused_recurring_fee
-        ELSE line_item_unblended_cost
-    END
-"""
 
 
 def get_columns(path):
