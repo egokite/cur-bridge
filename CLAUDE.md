@@ -146,7 +146,7 @@ https://raw.githubusercontent.com/awslabs/aws-well-architected-labs/main/static/
 - [x] 5. 매핑표와 배부 규칙
 - [x] 6. 마트 4개를 MySQL에 저장, 마트 검증 5~8번과 고장 테스트
 - [x] 7. 엑셀 자동 생성
-- [ ] 8. 마무리: README, 화면 캡처, 12월 비용 급감 분석 한 쪽
+- [x] 8. 마무리: README, 화면 캡처, 12월 비용 급감 분석 한 쪽
 
 단계가 끝나면 체크하고 커밋한다. GitHub에 올리는 것은 내가 요청할 때만 한다.
 
