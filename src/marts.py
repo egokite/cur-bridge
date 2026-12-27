@@ -132,7 +132,7 @@ def save(conn):
     insert(conn, "org_map", duckdb.sql("SELECT department, project, entity FROM org_map"))
 
 
-def check(conn):
+def get_results(conn):
     """마트 검증 5~8번. MySQL에 넣은 값을 다시 읽어 25개 컬럼 표와 비교한다."""
     core = query(f"SELECT {MONTH}, count(*), sum({BILLED}), sum({AMORTIZED}) FROM {CORE} GROUP BY 1 ORDER BY 1")
     tagged = query("SELECT month, count(*), sum(billed), sum(amort) FROM tagged GROUP BY 1 ORDER BY 1")
@@ -151,7 +151,7 @@ def check(conn):
     cost = [row[2:] for row in core]
     zero = [(0, 0)] * len(months)
     budget = [query(f"SELECT sum(budget_usd) FROM org_monthly WHERE month = '{m}'")[0] for m in months]
-    results = {
+    return {
         "5. 매핑표를 붙인 뒤 행 수와 금액":
             [r[:2] for r in core] == [r[:2] for r in tagged] and same([r[2:] for r in tagged], cost),
         "6. 총액: mart_finance 직접": same(totals("mart_finance", "billed_direct", "amort_direct"), cost),
@@ -168,6 +168,11 @@ def check(conn):
             f"CASE WHEN department = '{NONE}' THEN ABS(amort_direct + amort_alloc) ELSE 0 END"), zero),
         "8. 월별 예산 합계": same(totals("mart_finance", "budget_usd"), budget),
     }
+
+
+def check(conn):
+    """마트 검증 결과를 출력하고 전부 통과했는지 돌려준다."""
+    results = get_results(conn)
     for name, ok in results.items():
         print(f"[{'통과' if ok else '실패'}] {name}")
     return all(results.values())

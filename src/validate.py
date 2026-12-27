@@ -81,14 +81,17 @@ CHECKS = {
 }
 
 
+def get_results(cur2=CUR2, core=CORE):
+    """검증을 모두 실행하고 {이름: (통과 여부, 설명)}으로 돌려준다."""
+    return {name: check(cur2, core) for name, check in CHECKS.items()}
+
+
 def run(cur2=CUR2, core=CORE):
-    """검증을 모두 실행하고 전부 통과했는지 돌려준다."""
-    all_ok = True
-    for name, check in CHECKS.items():
-        ok, detail = check(cur2, core)
-        all_ok = all_ok and ok
+    """검증 결과를 출력하고 전부 통과했는지 돌려준다."""
+    results = get_results(cur2, core)
+    for name, (ok, detail) in results.items():
         print(f"[{'통과' if ok else '실패'}] {name} | {detail}")
-    return all_ok
+    return all(ok for ok, _ in results.values())
 
 
 if __name__ == "__main__":
